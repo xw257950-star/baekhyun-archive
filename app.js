@@ -26,8 +26,8 @@ function selectStage(i){
   3: ['https://www.bilibili.com/video/BV1tvrEBiEx6/', 'B站观看 · All I Got'],
   0: ['https://www.bilibili.com/video/BV1Ht411L7r4/', 'B站观看 · UN Village 舞台'],
   1: ['https://www.bilibili.com/video/BV1ck4y1z7h2/', 'B站观看 · Candy 200607 打歌舞台'],
-  4: ['https://www.bilibili.com/video/BV13a4y1H7Ck/', 'B站观看 · Pineapple Slice 舞台'],
-  5: ['https://www.bilibili.com/video/BV1tvrEBiEx6/', 'B站观看 · Elevator 舞台']
+4: ['https://www.bilibili.com/video/BV1cGHXewEaK/', 'B站观看 · Pineapple Slice 舞台'],
+5: ['https://www.bilibili.com/video/BV1TCjnzaERu/', 'B站观看 · Elevator 舞台']
  }[i];
  const domesticLink = el('bilibili-stage');
  domesticLink.hidden = !domestic;
