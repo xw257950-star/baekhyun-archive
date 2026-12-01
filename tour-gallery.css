@@ -1,0 +1,9 @@
+.tour-schedule{margin:20px 0 10px;max-width:310px}
+.tour-schedule>a{display:block;border-radius:8px;overflow:hidden;border:1px solid #c3cfe0;background:#07101c}
+.tour-schedule img{display:block;width:100%;height:245px;object-fit:contain;transition:transform .25s ease}
+.tour-schedule>a:hover img{transform:scale(1.025)}
+.tour-schedule>a:focus-visible{outline:3px solid #83a9cd;outline-offset:4px}
+.tour-schedule figcaption{font-size:14px;margin-top:8px;line-height:1.6}
+.tour-schedule figcaption small{display:block;font:12px/1.6 system-ui,sans-serif;color:#746783;letter-spacing:0}
+@media(max-width:720px){.tour-schedule{max-width:280px}.tour-schedule img{height:220px}}
+@media(prefers-reduced-motion:reduce){.tour-schedule img{transition:none}}
