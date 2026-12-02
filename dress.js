@@ -1,8 +1,8 @@
 const canvas=document.getElementById('look'), ctx=canvas.getContext('2d');
 const names=['特来骑','咕噜酱'];
 const wardrobe={
- '头部':['不佩戴','海蓝贝雷帽','樱桃发夹','奶油金蝴蝶结'],
- '上衣':['原造型','深海蓝','云朵白','丁香紫'],
+ '头部':['不佩戴','海蓝贝雷帽','樱桃发夹','奶油金蝴蝶结','花小兔帽','熊猫帽','布丁狗长耳帽'],
+ '上衣':['原造型','深海蓝','云朵白','丁香紫','花小兔围兜','熊猫连体衣','布丁狗斜挎包'],
  '小物件':['不佩戴','舞台同风银链','舞台同风耳麦'],
  '应援道具':['不佩戴','爱丽应援棒','爱丽灯牌']
 };
@@ -28,13 +28,15 @@ function plush(i){
  shape('M-64 -66 Q-54 -45 -27 -57 M-56 -54 l-5 8 M26 -58 Q47 -43 59 -65 M50 -54 l5 7 M-9 -43 q7 10 13 0 q5 7 11 3',null);
  }
  const shirt=outfit['上衣']||0;
- if(shirt){
+ if(shirt > 0 && shirt < 4){
   const cut=i?'M-96 -1 Q-66 20 0 18 Q54 19 91 -4 Q121 -2 135 23 L126 45 L97 40 L94 64 Q65 77 1 70 Q-58 78 -99 62 L-101 39 L-129 44 L-139 24 Q-127 4 -96 -1Z':'M-67 15 Q-24 41 8 32 Q40 32 66 12 Q88 12 104 24 L97 44 L77 39 L71 100 Q10 116 -69 102 L-77 40 L-98 45 L-104 26 Q-92 16 -67 15Z';
   shape(cut,['','#436a91','#fffdfa','#aa92c5'][shirt]);
   shape(i?'M-85 5 Q-9 47 82 4 M-89 58 Q0 73 84 60':'M-59 21 Q4 53 59 19 M-64 96 Q0 106 65 94',null,'#b9cfe1',3);
  }
+ if(shirt>=4)outfitBody(i,shirt);
  if(!i&&!shirt){shape('M62 28 L-22 85',null,'#977285');shape('M-44 77 Q-64 66 -67 88 Q-65 108 -44 117 Q-20 102 -20 85 Q-21 69 -44 77Z','#e66e79');shape('M-55 77 l6 -9 5 8 8 -7 0 11', '#74a682')}
  const head=outfit['头部'];
+ if(head>=4)outfitHood(i,head);
  if(head===1){
   ctx.save();ctx.translate(i?18:10,i?-127:-145);ctx.rotate(i?.12:-.12);
   shape('M-90 2 C-116 -14 -81 -48 -36 -50 C-9 -68 47 -56 76 -42 C108 -29 87 -7 66 0 Q-6 17 -90 2Z','#6983a2');
@@ -73,6 +75,7 @@ function render(){
  options('who',names,character,i=>character=i);const keys=Object.keys(wardrobe);
  options('categories',keys,keys.indexOf(category),i=>category=keys[i]);
  options('items',wardrobe[category],looks[character][category]||0,i=>looks[character][category]=i);
+ options('sets',['花小兔','熊猫','布丁狗'],(looks[character]['头部']===looks[character]['上衣']?(looks[character]['头部']||0)-4:-1),i=>{looks[character]['头部']=i+4;looks[character]['上衣']=i+4});
  draw();document.getElementById('feedback').textContent='';
 }
 document.getElementById('reset').onclick=()=>{looks.splice(0,2,{},{});character=0;category='头部';render();document.getElementById('feedback').textContent='已恢复两只玩偶的初始造型。'};
